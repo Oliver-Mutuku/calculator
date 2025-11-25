@@ -2,6 +2,9 @@ let firstNumber = ""
 let operator = null
 let secondNumber = ""
 
+const display = document.querySelector("#display")
+const buttons = document.querySelectorAll("button")
+
 
 function add(a, b) {
     return a + b
@@ -20,6 +23,7 @@ function divide(a, b) {
     return a / b
 }
 
+
 function operate(operator, a, b) {
     const numA = Number(a)
     const numB = Number(b)
@@ -29,7 +33,7 @@ function operate(operator, a, b) {
             return add(numA, numB)
         case "-":
             return subtract(numA, numB)
-        case "*":
+        case "x":
             return multiply(numA, numB)
         case "/":
             return divide(numA, numB)
@@ -38,4 +42,47 @@ function operate(operator, a, b) {
     }
 }
 
-console.log(operate("/", 2, 4))
+// Add event listener to every button
+buttons.forEach(button => {
+    button.addEventListener("click", () => {
+        const value = button.textContent
+        
+        if (value.toLowerCase() === "clear") return clearCalculator();
+        if (value === "=") return calculate();
+
+        if (button.classList.contains("operator")) {
+            operator = value
+            display.textContent += " " + operator + " ";
+            return;
+        }
+
+        // it is a number or dot
+        if (!operator) {
+            firstNumber += value
+        } else {
+            secondNumber += value
+        }
+        display.textContent += value
+    });
+});
+
+
+function calculate() {
+    if ((!firstNumber) || (!secondNumber) || (!operator)) return;
+
+    const result = operate(operator, firstNumber, secondNumber)
+    display.textContent = result
+
+    // Prepare for next input
+    firstNumber = String(result)
+    secondNumber = ""
+    operator = null
+}
+
+function clearCalculator() {
+    firstNumber = "";
+    operator = null;
+    secondNumber = "";
+    display.textContent = "";
+}
+
