@@ -35,7 +35,7 @@ function operate(operator, a, b) {
             return subtract(numA, numB)
         case "x":
             return multiply(numA, numB)
-        case "/":
+        case "÷":
             return divide(numA, numB)
         default:
             return "Error: Invalid operator"
@@ -47,8 +47,22 @@ buttons.forEach(button => {
     button.addEventListener("click", () => {
         const value = button.textContent
         
-        if (value.toLowerCase() === "clear") return clearCalculator();
+        if (value.toUpperCase() === "AC") return clearCalculator();
         if (value === "=") return calculate();
+
+        if (value === "del") {
+            if (secondNumber) {
+                secondNumber = secondNumber.slice(0, -1);
+            } else if (operator) {
+                operator = null;
+                display.textContent = display.textContent.slice(0, -3); // Remove " operator "
+                return;
+            } else {
+                firstNumber = firstNumber.slice(0, -1);
+            }
+            display.textContent = display.textContent.slice(0, -1);
+            return;
+        }
 
         if (button.classList.contains("operator")) {
             operator = value
@@ -63,6 +77,8 @@ buttons.forEach(button => {
             secondNumber += value
         }
         display.textContent += value
+
+
     });
 });
 

@@ -1,0 +1,248 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    background: linear-gradient(135deg, #1e1e1e 0%, #2d2d2d 100%);
+}
+
+.calculator {
+    background: #000;
+    border-radius: 40px;
+    padding: 20px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+    width: 360px;
+}
+
+.display {
+    background: #000;
+    color: #fff;
+    font-size: 64px;
+    font-weight: 300;
+    text-align: right;
+    padding: 40px 20px;
+    min-height: 120px;
+    display: flex;
+    align-items: flex-end;
+    justify-content: flex-end;
+    margin-bottom: 10px;
+    word-wrap: break-word;
+    word-break: break-all;
+}
+
+.keypad {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+}
+
+button {
+    border: none;
+    border-radius: 50%;
+    font-size: 28px;
+    font-weight: 400;
+    cursor: pointer;
+    transition: all 0.1s ease;
+    height: 75px;
+    width: 75px;
+    color: #fff;
+}
+
+button:active {
+    filter: brightness(0.8);
+    transform: scale(0.95);
+}
+
+/* Number buttons - dark gray */
+.number {
+    background: #333;
+}
+
+.number:hover {
+    background: #404040;
+}
+
+/* Operator buttons - orange */
+.operator {
+    background: #ff9f0a;
+}
+
+.operator:hover {
+    background: #ffb143;
+}
+
+/* Function buttons (AC, del) - light gray */
+.clear-button,
+.delete-button {
+    background: #a5a5a5;
+    color: #000;
+    font-size: 24px;
+}
+
+.clear-button:hover,
+.delete-button:hover {
+    background: #b8b8b8;
+}
+
+/* Dot button */
+.dot {
+    background: #333;
+    font-size: 36px;
+}
+
+.dot:hover {
+    background: #404040;
+}
+
+/* Equals button */
+.equals {
+    background: #ff9f0a;
+}
+
+.equals:hover {
+    background: #ffb143;
+}
+
+/* Zero button spanning 2 columns */
+.keypad button:nth-child(14) { /* 0 button */
+    grid-column: 1 / 3;
+    grid-row: 5;
+    border-radius: 37.5px;
+    width: auto;
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    padding-left: 32px;
+}
+
+/* Equals button spanning 2 rows */
+.equals {
+    grid-row: span 2;
+    border-radius: 37.5px;
+    height: auto;
+}
+
+/* Grid layout adjustments for specific button placement */
+.delete-button {
+    grid-column: 1;
+    grid-row: 1;
+}
+
+.clear-button {
+    grid-column: 2;
+    grid-row: 1;
+}
+
+.keypad button:nth-child(3) { /* ÷ */
+    grid-column: 3;
+    grid-row: 1;
+}
+
+.keypad button:nth-child(4) { /* x */
+    grid-column: 4;
+    grid-row: 1;
+}
+
+/* Row 2: 7, 8, 9, - */
+.keypad button:nth-child(5) { /* 7 */
+    grid-column: 1;
+    grid-row: 2;
+}
+
+.keypad button:nth-child(6) { /* 8 */
+    grid-column: 2;
+    grid-row: 2;
+}
+
+.keypad button:nth-child(7) { /* 9 */
+    grid-column: 3;
+    grid-row: 2;
+}
+
+/* Row 3: 4, 5, 6, + */
+.keypad button:nth-child(8) { /* 4 */
+    grid-column: 1;
+    grid-row: 3;
+}
+
+.keypad button:nth-child(9) { /* 5 */
+    grid-column: 2;
+    grid-row: 3;
+}
+
+.keypad button:nth-child(10) { /* 6 */
+    grid-column: 3;
+    grid-row: 3;
+}
+
+/* Row 4: 1, 2, 3 */
+.keypad button:nth-child(11) { /* 1 */
+    grid-column: 1;
+    grid-row: 4;
+}
+
+.keypad button:nth-child(12) { /* 2 */
+    grid-column: 2;
+    grid-row: 4;
+}
+
+.keypad button:nth-child(13) { /* 3 */
+    grid-column: 3;
+    grid-row: 4;
+}
+
+/* Row 5: 0 (span 2), . */
+.keypad button:nth-child(14) { /* 0 */
+    grid-column: 1 / 3;
+    grid-row: 5;
+}
+
+.keypad button:nth-child(15) { /* . */
+    grid-column: 3;
+    grid-row: 5;
+}
+
+/* = button spans rows 4-5 */
+.keypad button:nth-child(16) { /* = */
+    grid-column: 4;
+    grid-row: 4 / 6;
+}
+
+/* + button in row 3 */
+.keypad button:nth-child(17) { /* + */
+    grid-column: 4;
+    grid-row: 3;
+}
+
+/* - button in row 2 */
+.keypad button:nth-child(18) { /* - */
+    grid-column: 4;
+    grid-row: 2;
+}
+
+/* Responsive design for smaller screens */
+@media (max-width: 400px) {
+    .calculator {
+        width: 95vw;
+        padding: 15px;
+    }
+    
+    button {
+        height: 65px;
+        width: 65px;
+        font-size: 24px;
+    }
+    
+    .display {
+        font-size: 48px;
+        padding: 30px 15px;
+        min-height: 100px;
+    }
+}
